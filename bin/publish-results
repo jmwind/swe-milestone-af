@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HOME_DIR="${SWE_MILESTONE_AF_HOME:-$REPO_ROOT/.af-data}"
+NO_PUSH=0
+COMMIT_MSG=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --home)
+      HOME_DIR="$2"
+      shift 2
+      ;;
+    --no-push)
+      NO_PUSH=1
+      shift
+      ;;
+    -m|--message)
+      COMMIT_MSG="$2"
+      shift 2
+      ;;
+    -h|--help)
+      cat <<EOF
+Usage: $(basename "$0") [--home DIR] [--no-push] [-m "Commit message"]
+
+Exports the latest SQLite benchmark results to:
+  - docs/index.html (GitHub Pages interactive TUI)
+  - live-results.html
+  - results/{comparison.csv,trials.jsonl,report.json}
+Then commits and pushes to origin to refresh GitHub Pages.
+EOF
+      exit 0
+      ;;
+    *)
+      COMMIT_MSG="$1"
+      shift
+      ;;
+  esac
+done
+
+cd "$REPO_ROOT"
+mkdir -p docs results
+
+./bin/swe-milestone-af --home "$HOME_DIR" report \
+  --html docs/index.html \
+  --jsonl results/trials.jsonl \
+  --csv results/comparison.csv >/dev/null
+./bin/swe-milestone-af --home "$HOME_DIR" report --json > results/report.json
+cp docs/index.html live-results.html
+
+git add docs/index.html live-results.html results/comparison.csv results/trials.jsonl results/report.json
+
+if git diff --cached --quiet; then
+  echo "No result changes to publish."
+  exit 0
+fi
+
+if [[ -z "$COMMIT_MSG" ]]; then
+  COMMIT_MSG="Update benchmark results ($(date -u +%Y-%m-%d\ %H:%M\ UTC))"
+fi
+
+git commit -m "$COMMIT_MSG"
+
+if [[ "$NO_PUSH" -eq 0 ]]; then
+  git push
+  echo "Published! GitHub Pages will refresh at https://jmwind.github.io/swe-milestone-af/"
+else
+  echo "Committed locally (--no-push set)."
+fi
