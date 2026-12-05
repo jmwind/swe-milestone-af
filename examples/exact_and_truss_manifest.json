@@ -1,0 +1,46 @@
+{
+  "frameworks": [
+    {
+      "release_id": "expo-exact@892fe750",
+      "framework_key": "expo-exact",
+      "version_label": "892fe750",
+      "resolved_digest": "git:expo/exact@892fe750d428c2386d19b433e065fedbee439ed5",
+      "supported_packs": ["room-list-web"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["bun", "host/web/build.mjs", "af-room-list-web"],
+      "conformance": {
+        "required_files": ["app.contract"],
+        "dependency_policy": "pinned-expo-exact"
+      },
+      "notes": "Real pinned expo/exact checkout at 892fe750 compiled to web DOM and graded independently by Playwright Chromium."
+    },
+    {
+      "release_id": "none@rust-std",
+      "framework_key": "none",
+      "version_label": "rust-std",
+      "resolved_digest": "sha256:platform-rustc-std",
+      "supported_packs": ["truss-sort"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["rustc", "-O", "main.rs", "-o", "sort_pairs"],
+      "conformance": {
+        "required_files": ["main.rs"],
+        "dependency_policy": "rust-std-only"
+      },
+      "notes": "Plain Rust standard library baseline (framework=none) for the truss-sort functional/proof pack."
+    },
+    {
+      "release_id": "truss@c27fce41",
+      "framework_key": "truss",
+      "version_label": "c27fce41",
+      "resolved_digest": "git:finiteloop/truss@c27fce4136056b6c9467ccf2158944f01163fb81",
+      "supported_packs": ["truss-sort"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["truss", "build", "."],
+      "conformance": {
+        "required_files": ["package.truss", "main.truss"],
+        "dependency_policy": "pinned-truss-1.0.0"
+      },
+      "notes": "Real pinned finiteloop/truss 1.0.0 self-hosted compiler + formal proof replay on truss/collections/sort."
+    }
+  ]
+}

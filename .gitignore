@@ -1,0 +1,13 @@
+# Local pinned upstream toolchains (~5.9 GB) & runtime ledger/artifacts
+.vendor/
+.af-data/
+.af-archive-*.tar.gz
+demo-results.html
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.DS_Store

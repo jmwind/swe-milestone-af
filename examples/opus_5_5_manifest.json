@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "model_config_id": "anthropic-claude-opus-5-5-16k",
+      "provider": "anthropic",
+      "requested_model_id": "claude-opus-5-5",
+      "supplied_revision": null,
+      "is_alias": true,
+      "observed_at": "2026-11-30",
+      "is_fixture": false,
+      "max_tokens": 16384,
+      "temperature": null,
+      "price_per_1m_input_usd": 15.0,
+      "price_per_1m_output_usd": 75.0,
+      "price_per_1m_cache_read_usd": 1.5,
+      "api_base_url": "https://api.anthropic.com",
+      "api_key_env": "ANTHROPIC_API_KEY"
+    }
+  ]
+}

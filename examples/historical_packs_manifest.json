@@ -1,0 +1,41 @@
+{
+  "frameworks": [
+    {
+      "release_id": "none@web-vanilla-v2",
+      "framework_key": "none",
+      "version_label": "web-vanilla-v2",
+      "resolved_digest": "sha256:web-platform-vanilla-es2022",
+      "supported_packs": ["room-list-web", "navidrome-library-web"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "conformance": {
+        "required_files": ["index.html"],
+        "dependency_policy": "web-platform-only"
+      }
+    },
+    {
+      "release_id": "expo-exact@892fe750-v2",
+      "framework_key": "expo-exact",
+      "version_label": "892fe750-v2",
+      "resolved_digest": "git:expo/exact@892fe750d428c2386d19b433e065fedbee439ed5",
+      "supported_packs": ["room-list-web", "navidrome-library-web"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["bun", "host/web/build.mjs"],
+      "conformance": {
+        "required_files": ["app.contract"],
+        "dependency_policy": "pinned-expo-exact"
+      }
+    },
+    {
+      "release_id": "none@rust-std-v2",
+      "framework_key": "none",
+      "version_label": "rust-std-v2",
+      "resolved_digest": "sha256:platform-rustc-std",
+      "supported_packs": ["truss-sort", "ripgrep-glob"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "conformance": {
+        "required_files": ["main.rs"],
+        "dependency_policy": "rust-std-only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "frameworks": [
+    {
+      "release_id": "none@rust-std-m8",
+      "framework_key": "none",
+      "version_label": "rust-std-m8",
+      "resolved_digest": "sha256:platform-rustc-std",
+      "supported_packs": ["ripgrep-glob-m8"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["rustc", "-O", "main.rs", "-o", "rg_glob_m8"],
+      "conformance": {
+        "required_files": ["main.rs"],
+        "dependency_policy": "rust-std-only"
+      },
+      "notes": "Plain Rust standard library baseline (framework=none) for 9-milestone ripgrep-glob-m8."
+    },
+    {
+      "release_id": "truss@c27fce41-m8",
+      "framework_key": "truss",
+      "version_label": "c27fce41-m8",
+      "resolved_digest": "git:finiteloop/truss@c27fce4136056b6c9467ccf2158944f01163fb81",
+      "supported_packs": ["ripgrep-glob-m8"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["truss", "build", "."],
+      "conformance": {
+        "required_files": ["package.truss", "main.truss"],
+        "dependency_policy": "pinned-truss-1.0.0"
+      },
+      "notes": "Pinned Truss 1.0.0 self-hosted compiler + formal proof replay for 9-milestone ripgrep-glob-m8."
+    },
+    {
+      "release_id": "none@web-vanilla-m8",
+      "framework_key": "none",
+      "version_label": "web-vanilla-m8",
+      "resolved_digest": "sha256:web-platform-vanilla-es2022",
+      "supported_packs": ["navidrome-library-web-m8"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "conformance": {
+        "required_files": ["index.html"],
+        "dependency_policy": "web-platform-only"
+      },
+      "notes": "Plain browser HTML/CSS/JS + localStorage baseline for 9-milestone navidrome-library-web-m8."
+    },
+    {
+      "release_id": "expo-exact@892fe750-m8",
+      "framework_key": "expo-exact",
+      "version_label": "892fe750-m8",
+      "resolved_digest": "git:expo/exact@892fe750d428c2386d19b433e065fedbee439ed5",
+      "supported_packs": ["navidrome-library-web-m8"],
+      "supported_targets": ["darwin-arm64", "linux-x86_64", "linux-arm64"],
+      "build_cmd": ["bun", "host/web/build.mjs", "af-navidrome-web-m8"],
+      "conformance": {
+        "required_files": ["app.contract"],
+        "dependency_policy": "pinned-expo-exact"
+      },
+      "notes": "Pinned Expo Exact 892fe750 web target for 9-milestone navidrome-library-web-m8."
+    }
+  ],
+  "harnesses": [
+    {
+      "harness_config_id": "raw@300s",
+      "harness_kind": "raw",
+      "harness_version": "af-raw-1.0",
+      "tool_access": "none",
+      "max_iterations": 1,
+      "max_wall_seconds": 300,
+      "max_spend_usd": 10.0
+    },
+    {
+      "harness_config_id": "pi@900s",
+      "harness_kind": "pi",
+      "harness_version": "pi-0.73.1",
+      "tool_access": "workspace",
+      "max_iterations": 1,
+      "max_wall_seconds": 900,
+      "max_spend_usd": 25.0
+    }
+  ]
+}
